@@ -1,5 +1,4 @@
 import "@/styles/globals.css";
-import "../styles/ProfileCard.css";
 import { Toaster } from "react-hot-toast";
 import Head from "next/head";
 import Seo from "../components/Seo";

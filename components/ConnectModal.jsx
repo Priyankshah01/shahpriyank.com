@@ -7,6 +7,7 @@ function ConnectModal({ isOpen, onClose }) {
     name: "",
     email: "",
     message: "",
+    company: "",
   });
 
   const [isSending, setIsSending] = useState(false);
@@ -43,6 +44,7 @@ function ConnectModal({ isOpen, onClose }) {
       name: formData.name.trim(),
       email: formData.email.trim(),
       message: formData.message.trim(),
+      company: formData.company,
     };
 
     if (!payload.name || !payload.email || !payload.message) {
@@ -86,6 +88,7 @@ function ConnectModal({ isOpen, onClose }) {
         name: "",
         email: "",
         message: "",
+        company: "",
       });
 
       setTimeout(() => {
@@ -170,6 +173,9 @@ function ConnectModal({ isOpen, onClose }) {
                       id="name"
                       type="text"
                       name="name"
+                      autoComplete="name"
+                      maxLength={100}
+                      required
                       value={formData.name}
                       onChange={handleChange}
                       disabled={isSending}
@@ -189,6 +195,9 @@ function ConnectModal({ isOpen, onClose }) {
                       id="email"
                       type="email"
                       name="email"
+                      autoComplete="email"
+                      maxLength={254}
+                      required
                       value={formData.email}
                       onChange={handleChange}
                       disabled={isSending}
@@ -209,11 +218,27 @@ function ConnectModal({ isOpen, onClose }) {
                     id="message"
                     name="message"
                     rows={6}
+                    maxLength={5000}
+                    required
                     value={formData.message}
                     onChange={handleChange}
                     disabled={isSending}
                     placeholder="Tell me a bit about your project, role, or idea..."
                     className="w-full resize-none rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white outline-none placeholder:text-white/30 focus:border-white/25"
+                  />
+                </div>
+
+                {/* Spam trap: hidden from people and screen readers; bots fill it in. */}
+                <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                  <label htmlFor="company">Company</label>
+                  <input
+                    id="company"
+                    type="text"
+                    name="company"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={formData.company}
+                    onChange={handleChange}
                   />
                 </div>
 
